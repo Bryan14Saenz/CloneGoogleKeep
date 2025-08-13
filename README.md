@@ -1,53 +1,105 @@
-# React + TypeScript + Vite
+# Google Keep Clone
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, responsive clone of Google Keep built with React, TypeScript, and Vite. This application allows users to create, edit, and organize notes with a clean, intuitive interface.
 
-Currently, two official plugins are available:
+![Google Keep Clone Screenshot](./public/screenshot.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## ✨ Features
 
-## Expanding the ESLint configuration
+- 📝 Create, edit, and delete notes
+- 🏷️ Organize notes with labels
+- 🎨 Color-code your notes
+- 🔍 Search functionality
+- 📱 Fully responsive design
+- ⚡ Fast and performant
+- 🌙 Dark/Light mode (coming soon)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🛠️ Technologies Used
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- ⚛️ React 19
+- 💡 TypeScript
+- 🚀 Vite
+- 🎨 Sass for styling
+- 🔍 ESLint + Prettier
+- 🧪 React Testing Library (coming soon)
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+## 🚀 Getting Started
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Prerequisites
+
+- Node.js (v16 or later)
+- npm, yarn, or pnpm (recommended)
+
+### Installation
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/yourusername/clone-google-keep.git
+   cd clone-google-keep
+   ```
+
+2. Install dependencies:
+   ```bash
+   pnpm install
+   # or
+   npm install
+   # or
+   yarn
+   ```
+
+3. Start the development server:
+   ```bash
+   pnpm dev
+   # or
+   npm run dev
+   # or
+   yarn dev
+   ```
+
+4. Open [http://localhost:5173](http://localhost:5173) in your browser.
+
+## 📂 Project Structure
+
+```
+src/
+├── assets/          # Static assets
+├── components/      # Reusable components
+│   ├── noteCard/    # Note card component
+│   └── ...
+├── layouts/         # Layout components
+│   ├── notes/       # Notes layout
+│   └── nav/         # Navigation
+├── styles/          # Global styles
+├── types/           # TypeScript type definitions
+├── App.tsx          # Main App component
+└── main.tsx         # Application entry point
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 🧪 Available Scripts
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- `dev` - Start development server
+- `build` - Build for production
+- `lint` - Run ESLint
+- `preview` - Preview production build
 
-export default tseslint.config([
-  globalIgnores(['dist']),
+## 🤝 Contributing
+
+Contributions are welcome! Please follow these steps:
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgments
+
+- Inspired by Google Keep
+- Built with Create React App + TypeScript template
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
