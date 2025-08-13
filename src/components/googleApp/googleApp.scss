@@ -1,0 +1,58 @@
+// Import Mixins and Variables
+@use "../../styles/variables.scss" as var;
+@use "../../styles/mixins.scss" as mix;
+
+// Component Google App
+.googleApp {
+  @include mix.dFlex;
+  gap: 1.2rem;
+
+  // Google App Dots
+  &__dots {
+    position: relative;
+    cursor: pointer;
+
+    svg {
+      @include mix.relative(5);
+      font-size: 1.3rem;
+      color: var.$colorIcon;
+    }
+
+    &:hover::after {
+      @include mix.hoverTooltip(-7px, -8px, 180%, 150%);
+    }
+
+    &:hover::before {
+      @include mix.tooltip("Google Apps", 45px, -35px, 74px);
+    }
+  }
+
+  // Google App Img
+  .img {
+    position: relative;
+    width: 2rem;
+    height: 2rem;
+
+    img {
+      @include mix.relative(5);
+      cursor: pointer;
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+    }
+
+    &:hover::after {
+      @include mix.hoverTooltip(-3px, -3px, 120%, 120%);
+    }
+
+    &:hover::before {
+      @include mix.tooltip(
+        "Cuenta De Google Username User@gmail.com",
+        50px,
+        -80px,
+        110px
+      );
+    }
+  }
+}

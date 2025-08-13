@@ -1,0 +1,92 @@
+// Import Mixins and Variables
+@use "../../styles/mixins.scss" as mix;
+@use "../../styles/variables.scss" as var;
+
+// Layout Side Bar
+.sideBar {
+  overflow: hidden;
+  transition: all 0.3s ease-in-out;
+  width: 14rem;
+  height: 89dvh;
+  padding: 1.5rem;
+  box-shadow: 0.5rem 0rem 1rem rgba(0, 0, 0, 0.1);
+
+  ul {
+    @include mix.dFlex(
+      $display: flex,
+      $direction: column,
+      $justify: space-between,
+      $align: flex-start
+    );
+    list-style: none;
+    gap: 1.5rem;
+
+    li {
+      @include mix.relative(5);
+      @include mix.dFlex(
+        $display: flex,
+        $direction: row,
+        $justify: flex-start,
+        $align: center
+      );
+      cursor: pointer;
+      gap: 2rem;
+      color: var.$colorIcon;
+
+      svg {
+        @include mix.relative(5);
+        font-size: 1.3rem;
+      }
+
+      p {
+        @include mix.relative(5);
+        overflow: hidden;
+        text-wrap: nowrap;
+        font-weight: bold;
+        font-size: 0.8rem;
+      }
+
+      &:hover {
+        width: 100%;
+      }
+
+      &:hover::after {
+        @include mix.hoverTooltip(-10px, -25px, 110%, 200%);
+        border-radius: 0;
+        border-top-right-radius: 100px;
+        border-bottom-right-radius: 100px;
+      }
+    }
+  }
+}
+
+// Evento Close
+.close {
+  width: 4rem;
+  box-shadow: none;
+
+  ul {
+    li {
+      &:hover {
+        width: auto;
+      }
+    }
+
+    .active {
+      width: auto;
+    }
+  }
+}
+
+// Evento Active
+.active {
+  width: 100%;
+}
+
+.active::after {
+  @include mix.hoverTooltip(-10px, -25px, 110%, 200%);
+  border-radius: 0;
+  border-top-right-radius: 100px;
+  border-bottom-right-radius: 100px;
+  background-color: var.$colorActive;
+}

@@ -1,0 +1,49 @@
+// Import Variables
+@use "./variables.scss" as var;
+
+// Mixins Display Flex
+@mixin dFlex(
+  $display: flex,
+  $direction: row,
+  $justify: center,
+  $align: center
+) {
+  display: $display;
+  flex-direction: $direction;
+  justify-content: $justify;
+  align-items: $align;
+}
+
+// Position Relative
+@mixin relative($zIndex: 0) {
+  position: relative;
+  z-index: $zIndex;
+}
+
+// Hover Tooltip
+@mixin hoverTooltip($top: 0, $left: 0, $width: 0, $height: 0) {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: $top;
+  left: $left;
+  width: $width;
+  height: $height;
+  border-radius: 50%;
+  background-color: var.$colorHover;
+}
+
+// Detalle Tooltip
+@mixin tooltip($tooltip: "", $top: 0, $left: 0, $width: 0) {
+  content: $tooltip;
+  position: absolute;
+  z-index: 1;
+  top: $top;
+  left: $left;
+  width: $width;
+  padding: 0.4rem;
+  border-radius: 0.2rem;
+  font-size: 0.8rem;
+  color: var.$background;
+  background-color: rgba(0, 0, 0, 0.7);
+}

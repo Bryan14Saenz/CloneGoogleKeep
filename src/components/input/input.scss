@@ -1,0 +1,79 @@
+// Import Variables
+@use "../../styles/variables.scss" as var;
+@use "../../styles/mixins.scss" as mix;
+
+// Component Input
+.input {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  width: 50%;
+  top: 20%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 1rem 1.5rem;
+  gap: 1rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 0 1rem rgba(0, 0, 0, 0.3);
+
+  input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 1rem;
+    background-color: transparent;
+  }
+
+  button {
+    @include mix.relative(5);
+    cursor: pointer;
+    outline: none;
+    border: none;
+    background-color: transparent;
+
+    svg {
+      @include mix.relative(5);
+      font-size: 1.3rem;
+      color: var.$colorIcon;
+    }
+
+    &:hover::after {
+      @include mix.hoverTooltip(-10px, -10px, 200%, 170%);
+    }
+  }
+
+  // Button Check
+  .check__button {
+    &:hover::before {
+      @include mix.tooltip("Nueva Lista", 43px, -25px, 70px);
+    }
+  }
+
+  // Button Pencil
+  .pencil__button {
+    &:hover::before {
+      @include mix.tooltip("Nueva Nota con Dibujo", 43px, -70px, 140px);
+    }
+  }
+
+  // Button Picture
+  .picture__button {
+    &:hover::before {
+      @include mix.tooltip("Nueva Nota con Imagen", 43px, -70px, 140px);
+    }
+  }
+
+  // Button Accept
+  .accept__button {
+    &:hover::before {
+      @include mix.tooltip("Aceptar", 43px, -25px, 70px);
+    }
+  }
+
+  // Button Delete
+  .delete__button {
+    &:hover::before {
+      @include mix.tooltip("Eliminar", 43px, -25px, 70px);
+    }
+  }
+}

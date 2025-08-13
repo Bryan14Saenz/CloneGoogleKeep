@@ -1,0 +1,86 @@
+// Import Mixins and Variables
+@use "../../styles/variables.scss" as var;
+@use "../../styles/mixins.scss" as mix;
+
+// Component Setting
+.setting {
+  position: relative;
+  @include mix.dFlex;
+  gap: 1.5rem;
+
+  // Setting Icon
+  svg {
+    @include mix.relative(5);
+    cursor: pointer;
+    font-size: 1.3rem;
+    color: var.$colorIcon;
+  }
+
+  // Button
+  button {
+    @include mix.relative(5);
+    cursor: pointer;
+    border: none;
+    background-color: transparent;
+
+    &:hover::after {
+      @include mix.hoverTooltip(-30%, -40%, 180%, 150%);
+    }
+  }
+
+  // Button Rotate
+  .setting__rotate {
+    &:hover::before {
+      @include mix.tooltip("Actualizar", 45px, -30px, 60px);
+    }
+  }
+
+  // Button Icon
+  .setting__grid {
+    &:hover::before {
+      @include mix.tooltip("Cambiar Vista", 45px, -40px, 85px);
+    }
+  }
+
+  // Button Settings
+  .setting__settings {
+    &:hover::before {
+      @include mix.tooltip("Configuración", 45px, -35px, 80px);
+    }
+  }
+}
+
+// Component Setting Active
+.setting__active {
+  position: absolute;
+  z-index: 1;
+  top: 63px;
+  right: 100px;
+  padding: 0.5rem 0;
+  border-radius: 0.5rem;
+  box-shadow: 0.5rem 0.5rem 0.8rem rgba(0, 0, 0, 0.5);
+
+  ul {
+    @include mix.dFlex(
+      $display: flex,
+      $direction: column,
+      $justify: space-between,
+      $align: flex-start
+    );
+    gap: 0.5rem;
+    width: 10rem;
+
+    li {
+      cursor: pointer;
+      list-style: none;
+      width: 100%;
+      font-size: 0.8rem;
+      padding: 0.5rem;
+      color: var.$colorIcon;
+
+      &:hover {
+        background-color: var.$colorHover;
+      }
+    }
+  }
+}

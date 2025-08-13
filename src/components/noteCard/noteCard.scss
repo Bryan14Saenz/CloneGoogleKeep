@@ -1,0 +1,61 @@
+@use "../../styles/variables.scss" as var;
+@use "../../styles/mixins.scss" as mix;
+
+.noteCard {
+  position: absolute;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: center;
+  justify-items: center;
+  top: 40%;
+  left: 50%;
+  width: 70%;
+  transform: translate(-50%, -50%);
+  gap: 1rem;
+
+  .noteCard__note {
+    @include mix.relative(5);
+    cursor: pointer;
+    max-width: 10rem;
+    word-wrap: break-word;
+    min-height: 8rem;
+    min-width: 8rem;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid #ccc;
+    background-color: var.$background;
+    box-shadow: 0.5rem 0.5rem 0.1rem rgba(0, 0, 0, 0.5);
+
+    p {
+      cursor: pointer;
+      border: none;
+      background-color: transparent;
+    }
+
+    button {
+      position: absolute;
+      bottom: 0.5rem;
+      right: 0.5rem;
+      cursor: pointer;
+      border: none;
+      background-color: transparent;
+
+      svg {
+        @include mix.relative(5);
+        font-size: 1.3rem;
+        color: var.$colorIcon;
+      }
+
+      &:hover::before {
+        @include mix.tooltip("Eliminar", 43px, -25px, 70px);
+      }
+    }
+  }
+
+  .noteCard__text {
+    position: absolute;
+    font-size: 2rem;
+    color: var.$colorIcon;
+    text-align: center;
+  }
+}
